@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064e3b">
+<title>Faruq Deen Media | ফারুক দ্বীন মিডিয়া</title>
+<style>
+:root{--green:#064e3b;--deep:#032f25;--gold:#c9a653;--cream:#f7f5ed;--ink:#17231e;--muted:#68766f;--line:#e6e9e4}
+*{box-sizing:border-box}body{margin:0;background:#fafbf9;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(130deg,var(--deep),var(--green));color:white;padding:18px 5vw 38px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:1.5px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:#f4d98e;font-size:25px}
+.brand strong{display:block;font-size:clamp(17px,3vw,23px);letter-spacing:.2px}.brand small{color:#e7d7a9}
+nav{display:flex;gap:9px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:650;cursor:pointer}
+.navbtn{background:transparent;color:white;border:1px solid #ffffff55}.navbtn:hover{background:#ffffff18}
+.hero{max-width:1100px;margin:44px auto 0;text-align:center}.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 9px}.hero p{margin:0;color:#e8eee9}.hero .tag{color:#f1d58b;font-weight:700;margin-top:12px}
+main{max-width:1100px;margin:-18px auto 50px;padding:0 18px}.searchrow{display:flex;gap:10px;background:white;padding:12px;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #10271a0c}
+input,select,textarea{font:inherit;border:1px solid #dce2dc;border-radius:9px;padding:11px;background:white;color:var(--ink);width:100%}
+.searchrow input{border:0;outline:0}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px;gap:12px}.sectionhead h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;cursor:pointer}.cat:hover{border-color:var(--gold);transform:translateY(-1px)}.cat b{display:block;margin-top:7px}.cat span{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.book{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.cover{height:130px;background:linear-gradient(135deg,#0b5b43,#c9a653);display:grid;place-items:center;color:white;font-size:38px}.bookbody{padding:14px}.book h3{margin:0 0 5px;font-size:17px}.book p{margin:0 0 12px;color:var(--muted);font-size:13px}.play{background:var(--green);color:white;width:100%}.play:disabled{opacity:.5;cursor:not-allowed}
+.player{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px;z-index:5;box-shadow:0 -8px 25px #0c24140d}.playerinner{max-width:1064px;margin:auto;display:flex;align-items:center;gap:14px}.playerinfo{min-width:130px;flex:1}.playerinfo b{display:block;font-size:14px}.player audio{width:min(520px,55vw)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#061b14aa;z-index:10;padding:18px;overflow:auto}.panel{max-width:620px;margin:5vh auto;background:white;border-radius:18px;padding:22px}.panelhead{display:flex;justify-content:space-between;align-items:center}.panel h2{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.save{background:var(--green);color:white}.close{background:#eef1ed}.notice{background:#fff8e7;border:1px solid #ead9a8;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+@media(max-width:700px){.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.hero{margin-top:30px}.playerinner{flex-wrap:wrap}.player audio{width:100%}}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}.cover{height:100px}.bookbody{padding:11px}.book h3{font-size:15px}.categories{gap:8px}.cat{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="mark">۞</div><div><strong>Faruq Deen Media</strong><small>ফারুক দ্বীন মিডিয়া</small></div></div>
+  <nav><button class="navbtn" onclick="scrollToSection('library')">অডিও লাইব্রেরি</button><button class="navbtn" onclick="openAdmin()">অ্যাডমিন</button></nav>
+ </div>
+ <div class="hero"><h1>ইসলামিক জ্ঞান, শুনুন সহজে</h1><p>কুরআন, তাফসির, হাদিস, ইসলামিক সাহিত্য ও দ্বীনি আলোচনা</p><div class="tag">শুনুন • জানুন • আমল করুন</div></div>
+</header>
+<main>
+ <div class="searchrow"><span>⌕</span><input id="search" placeholder="বই, বক্তা বা বিষয় লিখে খুঁজুন..." oninput="render()"></div>
+ <div class="sectionhead"><h2>বিষয়ভিত্তিক বিভাগ</h2><span class="muted">আপনার পছন্দের বিষয় বেছে নিন</span></div>
+ <div class="categories">
+  <button class="cat" onclick="filterCat('কুরআন ও তাফসির')"><span>📖</span><b>কুরআন ও তাফসির</b><small class="muted">তিলাওয়াত ও ব্যাখ্যা</small></button>
+  <button class="cat" onclick="filterCat('হাদিস ও সুন্নাহ')"><span>📚</span><b>হাদিস ও সুন্নাহ</b><small class="muted">হাদিস ও নবীজির জীবন</small></button>
+  <button class="cat" onclick="filterCat('ইসলামিক অডিও বই')"><span>🎧</span><b>ইসলামিক অডিও বই</b><small class="muted">বইয়ের অডিও সংস্করণ</small></button>
+  <button class="cat" onclick="filterCat('ইসলামী আলোচনা')"><span>🎙️</span><b>ইসলামী আলোচনা</b><small class="muted">বক্তৃতা ও আলোচনা</small></button>
+  <button class="cat" onclick="filterCat('ইসলামী সাহিত্য')"><span>🕌</span><b>ইসলামী সাহিত্য</b><small class="muted">দ্বীনি চিন্তা ও সাহিত্য</small></button>
+  <button class="cat" onclick="filterCat('দোয়া ও যিকির')"><span>🤲</span><b>দোয়া ও যিকির</b><small class="muted">দৈনন্দিন দোয়া ও আমল</small></button>
+ </div>
+ <div class="sectionhead" id="library"><div><h2>অডিও লাইব্রেরি</h2><div class="muted" id="count">আপনার জন্য নির্বাচিত অডিও</div></div><button class="navbtn" style="color:var(--green);border-color:var(--line)" onclick="filterCat('')">সব দেখুন</button></div>
+ <div class="grid" id="items"></div>
+ <p class="muted" id="empty" style="display:none;text-align:center;padding:30px">এখনো কোনো অডিও যোগ করা হয়নি। অ্যাডমিন থেকে প্রথম অডিও যোগ করুন।</p>
+</main>
+<div class="player"><div class="playerinner"><div class="playerinfo"><b id="nowTitle">Faruq Deen Media</b><span class="muted" id="nowAuthor">অডিও নির্বাচন করুন</span></div><audio id="audio" controls></audio></div></div>
+<footer>© <span id="year"></span> Faruq Deen Media · ফারুক দ্বীন মিডিয়া<br>শিক্ষা ও উপকারের উদ্দেশ্যে</footer>
+<div class="modal" id="adminModal"><div class="panel">
+ <div class="panelhead"><h2>অ্যাডমিন ড্যাশবোর্ড</h2><button class="close" onclick="closeAdmin()">বন্ধ করুন</button></div>
+ <p class="muted">নতুন অডিও যোগ করুন বা এই ব্রাউজারে সংরক্ষিত অডিও মুছুন।</p>
+ <div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি প্রাথমিক ফ্রি ডেমো। এখানে যোগ করা অডিও শুধু এই ডিভাইস/ব্রাউজারে থাকবে, সবার জন্য অনলাইনে প্রকাশ হবে না। পাবলিক আপলোডের জন্য পরে অনলাইন ডাটাবেস ও অডিও স্টোরেজ যুক্ত করতে হবে।</div>
+ <form id="uploadForm">
+  <div class="formgrid">
+   <label class="field">অডিও/বইয়ের নাম<input id="title" required placeholder="যেমন: সূরা আল-ফীলের তাফসির"></label>
+   <label class="field">লেখক/বক্তার নাম<input id="author" placeholder="নাম লিখুন"></label>
+   <label class="field">বিভাগ<select id="category"><option>কুরআন ও তাফসির</option><option>হাদিস ও সুন্নাহ</option><option>ইসলামিক অডিও বই</option><option>ইসলামী আলোচনা</option><option>ইসলামী সাহিত্য</option><option>দোয়া ও যিকির</option></select></label>
+   <label class="field">প্রচ্ছদের ছবি (ঐচ্ছিক)<input id="cover" type="file" accept="image/*"></label>
+   <label class="field full">অডিও ফাইল (MP3, M4A, WAV)<input id="file" type="file" accept="audio/*" required></label>
+   <label class="field full">সংক্ষিপ্ত বিবরণ<textarea id="description" rows="2" placeholder="অডিও সম্পর্কে কিছু লিখুন"></textarea></label>
+  </div>
+  <button class="save" type="submit">অডিও যোগ করুন</button>
+ </form>
+ <div class="sectionhead"><h2 style="font-size:17px">যোগ করা অডিও</h2></div><div id="adminList" class="muted"></div>
+</div></div>
+<script>
+const DB='fdm_audio_db', STORE='tracks'; let db, selected='';
+let activeCategory='';
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function allTracks(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function addTrack(t){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).add(t);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function deleteTrack(id){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+async function render(){if(!db)return;let tracks=await allTracks(),q=(document.getElementById('search').value||'').toLowerCase();let filtered=tracks.filter(t=>(!activeCategory||t.category===activeCategory)&&[t.title,t.author,t.category,t.description].join(' ').toLowerCase().includes(q));document.getElementById('count').textContent=filtered.length+'টি অডিও';document.getElementById('empty').style.display=filtered.length?'none':'block';document.getElementById('items').innerHTML=filtered.map(t=>`<article class="book"><div class="cover">${t.cover?`<img src="${URL.createObjectURL(t.cover)}" style="width:100%;height:100%;object-fit:cover">`:'🎧'}</div><div class="bookbody"><h3>${esc(t.title)}</h3><p>${esc(t.author||'Faruq Deen Media')} · ${esc(t.category)}</p><button class="play" onclick="playTrack(${t.id})">▶ শুনুন</button></div></article>`).join('');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function playTrack(id){let t=(await allTracks()).find(x=>x.id===id);if(!t)return;let a=document.getElementById('audio');if(a.dataset.track===String(id)){a.play();return}if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);let url=URL.createObjectURL(t.file);a.dataset.url=url;a.dataset.track=id;a.src=url;document.getElementById('nowTitle').textContent=t.title;document.getElementById('nowAuthor').textContent=t.author||t.category;a.play()}
+function filterCat(c){activeCategory=c;render();document.getElementById('library').scrollIntoView({behavior:'smooth'})}
+function openAdmin(){document.getElementById('adminModal').style.display='block';updateAdmin()}
+function closeAdmin(){document.getElementById('adminModal').style.display='none'}
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+async function updateAdmin(){let ts=await allTracks();document.getElementById('adminList').innerHTML=ts.length?ts.map(t=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee"><span>${esc(t.title)}</span><button onclick="removeTrack(${t.id})">মুছুন</button></div>`).join(''):'এখনো কোনো অডিও যোগ করা হয়নি।'}
+async function removeTrack(id){if(confirm('এই অডিওটি মুছে ফেলবেন?')){await deleteTrack(id);await render();await updateAdmin()}}
+document.getElementById('uploadForm').addEventListener('submit',async e=>{e.preventDefault();let f=document.getElementById('file').files[0],c=document.getElementById('cover').files[0];if(!f)return;await addTrack({title:document.getElementById('title').value,author:document.getElementById('author').value,category:document.getElementById('category').value,description:document.getElementById('description').value,file:f,cover:c||null});e.target.reset();await render();await updateAdmin();alert('এই ব্রাউজারে অডিও যোগ হয়েছে।')});
+document.getElementById('year').textContent=new Date().getFullYear();
+openDB().then(render).catch(()=>alert('এই ব্রাউজারে IndexedDB চালু করা যাচ্ছে না। অন্য ব্রাউজার ব্যবহার করুন।'));
+</script>
+</body></html>
